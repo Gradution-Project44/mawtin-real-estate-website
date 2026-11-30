@@ -4,13 +4,13 @@ import type { IBadgeProps } from "@/interfaces";
 export function Badge({ children, variant = "tag" }: IBadgeProps) {
   if (variant === "success") {
     return (
-      <span className="inline-block bg-[#E4F1EA] text-success px-[10px] py-px rounded-[999px] font-semibold text-[13px]">
+      <span className="inline-block bg-[#E4F1EA] text-success px-2.5 py-px rounded-[999px] font-semibold text-[13px]">
         {children}
       </span>
     );
   }
   return (
-    <span className="self-start text-[12px] font-semibold text-teal bg-[#E7F0EE] px-[10px] py-0.5 rounded-[999px]">
+    <span className="self-start text-[12px] font-semibold text-teal bg-[#E7F0EE] px-2.5 py-0.5 rounded-[999px]">
       {children}
     </span>
   );

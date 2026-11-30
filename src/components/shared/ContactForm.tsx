@@ -53,7 +53,7 @@ export function ContactForm({ onSubmit }: IContactFormProps) {
     }
   }
 
-  const boxClasses = "bg-white border border-line rounded-xl p-[22px]";
+  const boxClasses = "bg-white border border-line rounded-xl p-5.5";
 
   if (isDone) {
     return (
@@ -83,7 +83,7 @@ export function ContactForm({ onSubmit }: IContactFormProps) {
         </Field>
 
         {hasFailed && (
-          <div className="bg-[#FBECEA] text-error rounded-[10px] px-3 py-[10px] text-[14px]">
+          <div className="bg-[#FBECEA] text-error rounded-[10px] px-3 py-2.5 text-[14px]">
             We could not send your message. Check your connection and try again. Your details are still here.
           </div>
         )}

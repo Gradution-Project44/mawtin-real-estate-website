@@ -62,7 +62,7 @@ export function Properties() {
 
       <div key={resultsKey} className="pb-14">
         {!loading && !error && (
-          <p className="text-mut mb-[14px] text-[14px]">
+          <p className="text-mut mb-3.5 text-[14px]">
             {count + " " + (count === 1 ? "property" : "properties") + " found"}
           </p>
         )}

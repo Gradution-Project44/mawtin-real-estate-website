@@ -10,15 +10,15 @@ const headingClasses = '[font-family:"Plus_Jakarta_Sans",sans-serif] text-white 
 // الفوتر: وصف + روابط + أنواع العقارات + بيانات التواصل
 export function Footer() {
   return (
-    <footer className="bg-teal-dark text-[#CFE0DC] mt-5 pt-[52px] pb-[22px] text-[14px]">
+    <footer className="bg-teal-dark text-[#CFE0DC] mt-5 pt-13 pb-5.5 text-[14px]">
       <Container>
-        <div className="grid gap-8 grid-cols-1 min-[640px]:grid-cols-2 min-[960px]:grid-cols-[1.5fr_.8fr_.8fr_1.3fr]">
+        <div className="grid gap-8 grid-cols-1 sm:max-[959px]:grid-cols-2 min-[960px]:grid-cols-[1.5fr_.8fr_.8fr_1.3fr]">
           <div>
-            <Link to="/" aria-label="Mawtin Estates home" className="flex items-center gap-[10px]">
-              <Logo variant="dark" className="h-[54px]" />
+            <Link to="/" aria-label="Mawtin Estates home" className="flex items-center gap-2.5">
+              <Logo variant="dark" className="h-13.5" />
             </Link>
-            <p className="max-w-[36ch] mt-[14px] mb-[18px]">{FOOTER_DESCRIPTION}</p>
-            <div className="flex gap-[10px]">
+            <p className="max-w-[36ch] mt-3.5 mb-4.5">{FOOTER_DESCRIPTION}</p>
+            <div className="flex gap-2.5">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.name}
@@ -26,9 +26,9 @@ export function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={social.name}
-                  className="w-[38px] h-[38px] rounded-full border border-white/25 grid place-items-center transition-[background-color,border-color,translate] duration-200 hover:bg-copper hover:border-copper hover:-translate-y-0.5"
+                  className="w-9.5 h-9.5 rounded-full border border-white/25 grid place-items-center transition-[background-color,border-color,translate] duration-200 hover:bg-copper hover:border-copper hover:-translate-y-0.5"
                 >
-                  <Icon name={social.icon} className="w-[17px] h-[17px]" />
+                  <Icon name={social.icon} className="w-4.25 h-4.25" />
                 </a>
               ))}
             </div>
@@ -36,7 +36,7 @@ export function Footer() {
 
           <div>
             <h4 className={headingClasses}>Explore</h4>
-            <ul className="list-none p-0 grid gap-[10px]">
+            <ul className="list-none p-0 grid gap-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className={linkClasses}>
@@ -49,7 +49,7 @@ export function Footer() {
 
           <div>
             <h4 className={headingClasses}>Property types</h4>
-            <ul className="list-none p-0 grid gap-[10px]">
+            <ul className="list-none p-0 grid gap-2.5">
               {PROPERTY_TYPE_LINKS.map((link) => (
                 <li key={link.type}>
                   {/* بنبعت النوع في state، وصفحة Properties بتفتح بالفلتر ده */}
@@ -63,28 +63,28 @@ export function Footer() {
 
           <div>
             <h4 className={headingClasses}>Get in touch</h4>
-            <ul className="list-none p-0 grid gap-[10px]">
-              <li className="flex gap-[10px]">
-                <Icon name="pin" className="w-[17px] h-[17px] text-copper flex-none mt-[3px]" />
+            <ul className="list-none p-0 grid gap-2.5">
+              <li className="flex gap-2.5">
+                <Icon name="pin" className="w-4.25 h-4.25 text-copper flex-none mt-0.75" />
                 <span>{COMPANY.address}</span>
               </li>
-              <li className="flex gap-[10px]">
-                <Icon name="phone" className="w-[17px] h-[17px] text-copper flex-none mt-[3px]" />
+              <li className="flex gap-2.5">
+                <Icon name="phone" className="w-4.25 h-4.25 text-copper flex-none mt-0.75" />
                 <span>{COMPANY.phone}</span>
               </li>
-              <li className="flex gap-[10px]">
-                <Icon name="mail" className="w-[17px] h-[17px] text-copper flex-none mt-[3px]" />
+              <li className="flex gap-2.5">
+                <Icon name="mail" className="w-4.25 h-4.25 text-copper flex-none mt-0.75" />
                 <span>{COMPANY.email}</span>
               </li>
-              <li className="flex gap-[10px]">
-                <Icon name="clock" className="w-[17px] h-[17px] text-copper flex-none mt-[3px]" />
+              <li className="flex gap-2.5">
+                <Icon name="clock" className="w-4.25 h-4.25 text-copper flex-none mt-0.75" />
                 <span>{COMPANY.hours}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-[10px] justify-between mt-9 pt-5 border-t border-white/14 text-[13px]">
+        <div className="flex flex-wrap gap-x-5 gap-y-2.5 justify-between mt-9 pt-5 border-t border-white/14 text-[13px]">
           <span>{"\u00A9 " + new Date().getFullYear() + " Mawtin Estates. All rights reserved."}</span>
           <button
             type="button"

@@ -54,6 +54,34 @@
   }
 }
 
+/* أنيميشن الـ gallery: الصورة بتدخل بـ slide + fade حسب الاتجاه */
+@keyframes gallery-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes gallery-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.gallery-slide-left {
+  animation: gallery-slide-left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gallery-slide-right {
+  animation: gallery-slide-right 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* الستايلات الأساسية للصفحة */
 @layer base {
   html {

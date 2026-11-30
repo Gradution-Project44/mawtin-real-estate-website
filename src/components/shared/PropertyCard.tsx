@@ -25,8 +25,8 @@ export function PropertyCard({ property, index = 0 }: IPropertyCardProps) {
         isVisible && "in",
       )}
     >
-      <PropertyImage imageUrl={property.image_url} title={property.title} typeName={typeName} />
-      <div className="pt-4 px-[18px] pb-[18px] flex flex-col gap-1.5 flex-1">
+      <PropertyImage images={property.images} title={property.title} typeName={typeName} />
+      <div className="pt-4 px-4.5 pb-4.5 flex flex-col gap-1.5 flex-1">
         {typeName && <Badge>{typeName}</Badge>}
         <h3 className="text-[22px]">{property.title}</h3>
         <p className="text-mut flex items-center gap-1.5 text-[14px]">

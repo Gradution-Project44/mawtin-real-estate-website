@@ -7,13 +7,13 @@ import { Icon } from "@/components/ui/Icon";
 
 // الزر اللي بيفتح القائمة
 const buttonClasses =
-  "w-full min-h-[44px] flex items-center justify-between gap-[10px] px-3 py-[10px] border rounded-[10px] bg-white text-ink font-normal cursor-pointer text-left " +
+  "w-full min-h-11 flex items-center justify-between gap-2.5 px-3 py-2.5 border rounded-[10px] bg-white text-ink font-normal cursor-pointer text-left " +
   "transition-[border-color,box-shadow,background-color] duration-300 ease-in-out " +
   "focus-visible:outline-none focus-visible:border-teal focus-visible:shadow-[0_0_0_4px_rgba(11,79,74,.12)]";
 
 // القائمة نفسها (بتظهر بـ fade وحركة بسيطة لفوق)
 const listClasses =
-  "scroll-white absolute left-0 right-0 top-[calc(100%+6px)] z-30 list-none p-1.5 m-0 max-h-[260px] overflow-auto " +
+  "scroll-white absolute left-0 right-0 top-[calc(100%+6px)] z-30 list-none p-1.5 m-0 max-h-65 overflow-auto " +
   "bg-white border border-line rounded-xl shadow-[0_16px_36px_rgba(8,58,54,.18)]";
 
 export function Select({ options, value, onChange }: ISelectProps) {
@@ -68,7 +68,7 @@ export function Select({ options, value, onChange }: ISelectProps) {
         <Icon
           name="chevron"
           className={cn(
-            "w-[18px] h-[18px] flex-none transition-[rotate,color] duration-250 ease-in-out",
+            "w-4.5 h-4.5 flex-none transition-[rotate,color] duration-250 ease-in-out",
             isOpen ? "rotate-180 text-teal" : "text-mut",
           )}
         />
@@ -92,13 +92,13 @@ export function Select({ options, value, onChange }: ISelectProps) {
               aria-selected={isSelected}
               onClick={(event) => handleSelect(event, option.value)}
               className={cn(
-                "py-[10px] px-3 rounded-lg cursor-pointer text-ink font-medium flex justify-between gap-[10px] transition-[background-color] duration-150",
+                "py-2.5 px-3 rounded-lg cursor-pointer text-ink font-medium flex justify-between gap-2.5 transition-[background-color] duration-150",
                 isSelected ? "bg-[#E7F0EE] text-teal font-semibold" : "hover:bg-[#F1F5F3]",
               )}
             >
               {option.label}
               {isSelected && (
-                <Icon name="check" className="w-[14px] h-[14px] self-center text-teal [stroke-width:3]" />
+                <Icon name="check" className="w-3.5 h-3.5 self-center text-teal stroke-3" />
               )}
             </li>
           );

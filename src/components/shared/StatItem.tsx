@@ -10,7 +10,7 @@ export function StatItem({ stat }: IStatItemProps) {
 
   return (
     <div ref={ref} className={cn("rv", isVisible && "in")}>
-      <span className="block font-display font-normal text-[length:clamp(36px,6vw,50px)] leading-none text-white">
+      <span className="block font-display font-normal text-[clamp(36px,6vw,50px)] leading-none text-white">
         {isVisible ? count.toLocaleString("en-US") + stat.suffix : "0"}
       </span>
       <span className="text-[#CFE0DC] text-[14px]">{stat.label}</span>

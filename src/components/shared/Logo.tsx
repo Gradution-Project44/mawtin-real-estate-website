@@ -16,7 +16,7 @@ export function Logo({ variant = "light", className }: ILogoProps) {
       viewBox="0 0 2392 744"
       role="img"
       aria-label="Mawtin Estates"
-      className={cn("block w-auto aspect-[2392/744]", className)}
+      className={cn("block w-auto aspect-2392/744", className)}
     >
       <rect x="10" y="8" width="728" height="727" rx="115" fill="#C8793B" />
       <rect x="28" y="26" width="692" height="691" rx="97" fill="#0B4F4A" />

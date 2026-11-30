@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 // ستايل حقل الإدخال (الـ focus بيغيّر الـ border بشكل تدريجي 0.3s ويظهر ring)
 const baseClasses =
-  "w-full min-h-[44px] px-3 py-[10px] rounded-[10px] border bg-white font-normal text-ink " +
+  "w-full min-h-11 px-3 py-2.5 rounded-[10px] border bg-white font-normal text-ink " +
   "transition-[border-color,box-shadow,background-color] duration-300 ease-in-out " +
   "hover:border-[#C3D3CF] focus:outline-none";
 

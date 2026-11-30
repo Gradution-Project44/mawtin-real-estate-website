@@ -40,7 +40,7 @@ export function Home() {
         aside={<HeroSign />}
       />
 
-      <section className="py-[52px]">
+      <section className="py-13">
         <Container>
           <SectionHeader
             title="Latest properties"

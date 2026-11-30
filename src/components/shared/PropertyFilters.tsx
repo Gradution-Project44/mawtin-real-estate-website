@@ -10,7 +10,7 @@ export function PropertyFilters({ types, filters, onChange, onClear }: IProperty
   const typeOptions = [{ value: "", label: "All types" }, ...types.map((name) => ({ value: name, label: name }))];
 
   return (
-    <div className="grid gap-3 grid-cols-2 bg-white border border-line rounded-xl p-4 mb-[22px] min-[900px]:grid-cols-[1.2fr_1fr_1fr_1fr_auto] min-[900px]:items-end">
+    <div className="grid gap-3 grid-cols-2 bg-white border border-line rounded-xl p-4 mb-5.5 min-[900px]:grid-cols-[1.2fr_1fr_1fr_1fr_auto] min-[900px]:items-end">
       <Field label="Type" as="div" className="col-span-full min-[900px]:col-auto">
         <Select options={typeOptions} value={filters.type} onChange={(value) => onChange({ ...filters, type: value })} />
       </Field>

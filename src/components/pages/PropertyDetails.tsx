@@ -66,46 +66,46 @@ export function PropertyDetails() {
     <Container>
       <Link
         to="/properties"
-        className="inline-block mt-[22px] mb-[14px] text-teal font-semibold"
+        className="inline-block mt-5.5 mb-3.5 text-teal font-semibold"
       >
         Back to properties
       </Link>
 
-      <div className="grid gap-[26px] pb-14 min-[960px]:grid-cols-[1.5fr_1fr] min-[960px]:items-start">
+      <div className="grid gap-6.5 pb-14 min-[960px]:grid-cols-[1.5fr_1fr] min-[960px]:items-start">
         <div>
           <PropertyImage
-            imageUrl={property.image_url}
+            images={property.images}
             title={property.title}
             typeName={typeName}
             size="detail"
           />
-          <h1 className="text-[length:clamp(30px,5vw,44px)] mt-[18px] mb-1.5">
+          <h1 className="text-[clamp(30px,5vw,44px)] mt-4.5 mb-1.5">
             {property.title}
           </h1>
           <p className="text-mut flex items-center gap-1.5 text-[14px]">
             <Icon name="pin" />
             {property.address}
           </p>
-          <div className="text-[26px] font-bold text-copper-dark mt-[10px] mb-[18px]">
+          <div className="text-[26px] font-bold text-copper-dark mt-2.5 mb-4.5">
             {formatPrice(property.price)}
           </div>
 
-          <div className="grid grid-cols-2 gap-px bg-line border border-line rounded-xl overflow-hidden mb-[22px] min-[640px]:grid-cols-4">
-            <div className="bg-white px-4 py-[14px]">
+          <div className="grid grid-cols-2 gap-px bg-line border border-line rounded-xl overflow-hidden mb-5.5 sm:grid-cols-4">
+            <div className="bg-white px-4 py-3.5">
               <small className="block text-mut text-[12.5px]">Type</small>
               <b className="font-semibold">{typeName}</b>
             </div>
-            <div className="bg-white px-4 py-[14px]">
+            <div className="bg-white px-4 py-3.5">
               <small className="block text-mut text-[12.5px]">Area</small>
               <b className="font-semibold">{property.area_sqm + " m\u00B2"}</b>
             </div>
-            <div className="bg-white px-4 py-[14px]">
+            <div className="bg-white px-4 py-3.5">
               <small className="block text-mut text-[12.5px]">Bedrooms</small>
               <b className="font-semibold">
                 {property.bedrooms > 0 ? property.bedrooms : "None"}
               </b>
             </div>
-            <div className="bg-white px-4 py-[14px]">
+            <div className="bg-white px-4 py-3.5">
               <small className="block text-mut text-[12.5px]">Status</small>
               <Badge variant="success">Available</Badge>
             </div>

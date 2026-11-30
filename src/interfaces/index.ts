@@ -9,7 +9,7 @@ export interface IProperty {
   area_sqm: number;
   bedrooms: number;
   status: string;
-  image_url: string | null;
+  images: string[];
   description: string | null;
   created_at: string;
   type: { name: string } | null; // join مع جدول PropertyTypes
@@ -88,6 +88,8 @@ export type IconName =
   | "clock"
   | "search"
   | "chevron"
+  | "chevron-left"
+  | "chevron-right"
   | "check"
   | "house"
   | "facebook"
@@ -150,7 +152,7 @@ export interface ICtaBannerProps {
 }
 
 export interface IPropertyImageProps {
-  imageUrl: string | null;
+  images: string[];
   title: string;
   typeName: string;
   size?: "card" | "detail";

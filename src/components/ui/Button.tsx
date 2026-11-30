@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 // الشكل الأساسي لكل الأزرار (الـ hover بيرفع الزر 2px ويضيف shadow)
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-[10px] border border-transparent font-semibold cursor-pointer " +
+  "inline-flex items-center justify-center gap-2 h-11.5 px-6 rounded-[10px] border border-transparent font-semibold cursor-pointer " +
   "transition-[background-color,border-color,translate,box-shadow] duration-150 " +
   "hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(0,0,0,.18)] active:translate-y-0 " +
   "disabled:opacity-65 disabled:cursor-wait";

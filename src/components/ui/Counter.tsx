@@ -17,7 +17,7 @@ export function Counter({
   return (
     <div
       className={
-        "flex items-center justify-between border border-line rounded-[10px] bg-white min-h-[44px] p-[3px] " +
+        "flex items-center justify-between border border-line rounded-[10px] bg-white min-h-11 p-0.75 " +
         "transition-[border-color,box-shadow,background-color] duration-300 ease-in-out " +
         "hover:border-[#C3D3CF] focus-within:outline-none focus-within:border-teal focus-within:hover:border-teal " +
         "focus-within:shadow-[0_0_0_4px_rgba(11,79,74,.12)]"

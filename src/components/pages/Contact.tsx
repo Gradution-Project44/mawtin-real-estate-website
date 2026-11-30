@@ -27,16 +27,16 @@ export function Contact() {
         text="Questions about a property or a viewing? Send us a message."
       />
 
-      <div className="grid gap-[22px] pb-14 min-[900px]:grid-cols-[1.2fr_1fr] min-[900px]:items-start">
+      <div className="grid gap-5.5 pb-14 min-[900px]:grid-cols-[1.2fr_1fr] min-[900px]:items-start">
         <ContactForm onSubmit={handleMessage} />
 
-        <div className="bg-white border border-line rounded-xl p-[22px] grid gap-4">
+        <div className="bg-white border border-line rounded-xl p-5.5 grid gap-4">
           <h2 className="text-[24px] mb-1">Visit or call</h2>
           {infoRows.map((row) => (
             <div key={row.label} className="flex gap-3">
               <Icon
                 name={row.icon}
-                className="w-5 h-5 text-copper flex-none mt-[3px]"
+                className="w-5 h-5 text-copper flex-none mt-0.75"
               />
               <p>
                 <b className="block font-semibold">{row.label}</b>

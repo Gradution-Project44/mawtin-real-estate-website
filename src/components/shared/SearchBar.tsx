@@ -56,7 +56,7 @@ export function SearchBar({ properties }: ISearchBarProps) {
     <div ref={wrapperRef} className="group relative w-full order-3 min-[900px]:w-[320px]">
       <Icon
         name="search"
-        className="absolute left-[13px] top-3 w-[18px] h-[18px] text-mut transition-colors duration-300 ease-in-out group-focus-within:text-teal"
+        className="absolute left-3.25 top-3 w-4.5 h-4.5 text-mut transition-colors duration-300 ease-in-out group-focus-within:text-teal"
       />
       <input
         ref={inputRef}
@@ -69,7 +69,7 @@ export function SearchBar({ properties }: ISearchBarProps) {
         onFocus={() => openDropdown(text)}
         onKeyDown={handleKeyDown}
         className={
-          "w-full h-[42px] pr-[14px] pl-10 border border-line rounded-[999px] bg-surface outline-none " +
+          "w-full h-10.5 pr-3.5 pl-10 border border-line rounded-[999px] bg-surface outline-none " +
           "transition-[border-color,background-color,box-shadow] duration-300 ease-in-out " +
           "focus:border-teal focus:bg-white focus:shadow-[0_0_0_4px_rgba(11,79,74,.12),0_8px_22px_rgba(11,79,74,.16)]"
         }
@@ -77,7 +77,7 @@ export function SearchBar({ properties }: ISearchBarProps) {
 
       <div
         className={cn(
-          "scroll-white absolute left-0 right-0 top-12 bg-white border border-line rounded-xl overflow-hidden z-[60]",
+          "scroll-white absolute left-0 right-0 top-12 bg-white border border-line rounded-xl overflow-hidden z-60",
           "shadow-[0_14px_34px_rgba(8,58,54,.16)]",
           isOpen
             ? "opacity-100 visible translate-y-0 [transition:opacity_.2s,translate_.2s,visibility_0s_0s]"
@@ -90,7 +90,7 @@ export function SearchBar({ properties }: ISearchBarProps) {
               key={property.id}
               to={"/property/" + property.id}
               onClick={handleResultClick}
-              className="flex justify-between gap-[14px] px-[14px] py-[11px] border-b border-line last:border-b-0 hover:bg-[#F1F5F3]"
+              className="flex justify-between gap-3.5 px-3.5 py-2.75 border-b border-line last:border-b-0 hover:bg-[#F1F5F3]"
             >
               <div>
                 <strong className="block font-semibold">{property.title}</strong>
@@ -102,7 +102,7 @@ export function SearchBar({ properties }: ISearchBarProps) {
             </Link>
           ))
         ) : (
-          <p className="flex justify-between gap-[14px] px-[14px] py-[11px] border-b border-line text-mut">
+          <p className="flex justify-between gap-3.5 px-3.5 py-2.75 border-b border-line text-mut">
             No properties found for this search.
           </p>
         )}

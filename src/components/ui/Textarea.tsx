@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 // نفس ستايل الـ Input بس مع resize رأسي وارتفاع أدنى 96px
 const baseClasses =
-  "w-full min-h-[96px] px-3 py-[10px] rounded-[10px] border bg-white font-normal text-ink resize-y " +
+  "w-full min-h-24 px-3 py-2.5 rounded-[10px] border bg-white font-normal text-ink resize-y " +
   "transition-[border-color,box-shadow,background-color] duration-300 ease-in-out " +
   "hover:border-[#C3D3CF] focus:outline-none";
 

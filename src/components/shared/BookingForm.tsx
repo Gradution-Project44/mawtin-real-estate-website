@@ -58,7 +58,7 @@ export function BookingForm({ propertyTitle, onSubmit }: IBookingFormProps) {
     }
   }
 
-  const cardClasses = "bg-white border border-line rounded-xl p-[22px] min-[960px]:sticky min-[960px]:top-[84px]";
+  const cardClasses = "bg-white border border-line rounded-xl p-5.5 min-[960px]:sticky min-[960px]:top-21";
 
   if (isDone) {
     return (
@@ -99,7 +99,7 @@ export function BookingForm({ propertyTitle, onSubmit }: IBookingFormProps) {
         </Field>
 
         {hasFailed && (
-          <div className="bg-[#FBECEA] text-error rounded-[10px] px-3 py-[10px] text-[14px]">
+          <div className="bg-[#FBECEA] text-error rounded-[10px] px-3 py-2.5 text-[14px]">
             We could not send your request. Check your connection and try again. Your details are still here.
           </div>
         )}

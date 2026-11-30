@@ -30,7 +30,7 @@ export function UiPreview() {
   const [beds, setBeds] = useState(0);
 
   return (
-    <div className="max-w-[1180px] mx-auto px-5 py-10 grid gap-8">
+    <div className="max-w-295 mx-auto px-5 py-10 grid gap-8">
       <h1 className="text-[36px]">UI components preview</h1>
 
       <div className="flex flex-wrap gap-3 bg-teal-dark p-5 rounded-xl">
@@ -40,7 +40,7 @@ export function UiPreview() {
         <Button disabled>Sending...</Button>
       </div>
 
-      <div className="grid gap-3.5 max-w-[420px]">
+      <div className="grid gap-3.5 max-w-105">
         <Field label="Full name" error="">
           <Input value={name} onChange={setName} />
         </Field>

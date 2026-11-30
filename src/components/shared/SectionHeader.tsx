@@ -7,7 +7,7 @@ export function SectionHeader({ title, text, linkText, linkTo }: ISectionHeaderP
   return (
     <Reveal className="flex justify-between items-end gap-4 mb-6 flex-wrap">
       <div>
-        <h2 className="text-[length:clamp(26px,4vw,36px)]">{title}</h2>
+        <h2 className="text-[clamp(26px,4vw,36px)]">{title}</h2>
         {text && <p className="text-mut mt-1.5">{text}</p>}
       </div>
       {linkText && linkTo && (

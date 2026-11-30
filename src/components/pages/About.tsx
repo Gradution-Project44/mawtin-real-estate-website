@@ -62,20 +62,20 @@ export function About() {
         text="A Cairo real estate team built around honest advice, local knowledge and viewings that respect your time."
       />
 
-      <section className="py-[52px]">
-        <Container className="grid gap-[30px] items-center min-[900px]:grid-cols-2 min-[900px]:gap-14">
+      <section className="py-13">
+        <Container className="grid gap-7.5 items-center min-[900px]:grid-cols-2 min-[900px]:gap-14">
           <Reveal>
-            <h2 className="text-[length:clamp(26px,4vw,36px)]">Our story</h2>
-            <p className="text-[#3a4a4b] mt-[14px] max-w-[56ch]">
+            <h2 className="text-[clamp(26px,4vw,36px)]">Our story</h2>
+            <p className="text-[#3a4a4b] mt-3.5 max-w-[56ch]">
               Mawtin started with a simple idea: buying or renting a home should feel clear and calm. We began as a
               small office in New Cairo and grew by helping one family at a time.
             </p>
-            <p className="text-[#3a4a4b] mt-[14px] max-w-[56ch]">
+            <p className="text-[#3a4a4b] mt-3.5 max-w-[56ch]">
               Today we list apartments, villas, shops and land, and every listing is checked by our team before it
               goes online.
             </p>
           </Reveal>
-          <Reveal className="rounded-xl overflow-hidden bg-teal aspect-[4/3]">
+          <Reveal className="rounded-xl overflow-hidden bg-teal aspect-4/3">
             {!hasStoryImageFailed && (
               <img
                 src={STORY_IMAGE}
@@ -91,10 +91,10 @@ export function About() {
 
       <StatsBand stats={stats} />
 
-      <section className="py-[52px]">
+      <section className="py-13">
         <Container>
           <SectionHeader title="What we stand for" />
-          <div className="grid gap-5 grid-cols-1 min-[640px]:grid-cols-2 min-[960px]:grid-cols-3">
+          <div className="grid gap-5 grid-cols-1 sm:max-[959px]:grid-cols-2 min-[960px]:grid-cols-3">
             {values.map((item, index) => (
               <ValueCard key={item.number} number={item.number} title={item.title} text={item.text} index={index} />
             ))}
@@ -102,10 +102,10 @@ export function About() {
         </Container>
       </section>
 
-      <section className="pb-[52px]">
+      <section className="pb-13">
         <Container>
           <SectionHeader title="How it works" />
-          <div className="grid gap-5 grid-cols-1 min-[640px]:grid-cols-2 min-[960px]:grid-cols-3">
+          <div className="grid gap-5 grid-cols-1 sm:max-[959px]:grid-cols-2 min-[960px]:grid-cols-3">
             {steps.map((item, index) => (
               <ValueCard key={item.number} number={item.number} title={item.title} text={item.text} index={index} />
             ))}

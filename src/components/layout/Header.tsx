@@ -24,13 +24,13 @@ export function Header() {
   const isMenuOpen = menuKey === location.key;
 
   const barClasses =
-    "absolute left-0 w-full h-0.5 bg-teal rounded-[2px] [transition:rotate_.3s,scale_.3s,opacity_.2s,top_.3s]";
+    "absolute left-0 w-full h-0.5 bg-teal rounded-xs [transition:rotate_.3s,scale_.3s,opacity_.2s,top_.3s]";
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-line">
-      <Container className="flex flex-wrap items-center gap-x-[18px] gap-y-[10px] py-[10px] min-[900px]:flex-nowrap">
-        <Link to="/" aria-label="Mawtin Estates home" className="flex items-center gap-[10px] mr-auto">
-          <Logo className="h-[46px]" />
+      <Container className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5 py-2.5 min-[900px]:flex-nowrap">
+        <Link to="/" aria-label="Mawtin Estates home" className="flex items-center gap-2.5 mr-auto">
+          <Logo className="h-11.5" />
         </Link>
 
         <button
@@ -39,15 +39,15 @@ export function Header() {
           aria-expanded={isMenuOpen}
           onClick={() => setMenuKey(isMenuOpen ? null : location.key)}
           className={cn(
-            "order-2 w-[42px] h-[42px] border rounded-[10px] grid place-items-center cursor-pointer min-[900px]:hidden",
+            "order-2 w-10.5 h-10.5 border rounded-[10px] grid place-items-center cursor-pointer min-[900px]:hidden",
             "[transition:scale_.15s,background-color_.2s,border-color_.2s] active:scale-[.92]",
             isMenuOpen ? "bg-[#EEF3F1] border-teal" : "bg-white border-line",
           )}
         >
-          <span className="relative block w-5 h-[14px]">
-            <i className={cn(barClasses, isMenuOpen ? "top-[6px] rotate-45" : "top-0")} />
-            <i className={cn(barClasses, "top-[6px]", isMenuOpen && "opacity-0 scale-x-[.2]")} />
-            <i className={cn(barClasses, isMenuOpen ? "top-[6px] -rotate-45" : "top-[12px]")} />
+          <span className="relative block w-5 h-3.5">
+            <i className={cn(barClasses, isMenuOpen ? "top-1.5 rotate-45" : "top-0")} />
+            <i className={cn(barClasses, "top-1.5", isMenuOpen && "opacity-0 scale-x-[.2]")} />
+            <i className={cn(barClasses, isMenuOpen ? "top-1.5 -rotate-45" : "top-3")} />
           </span>
         </button>
 
@@ -56,7 +56,7 @@ export function Header() {
             "order-4 flex w-full flex-col gap-0.5 overflow-hidden",
             "min-[900px]:order-2 min-[900px]:w-auto min-[900px]:flex-row min-[900px]:max-h-none min-[900px]:opacity-100 min-[900px]:visible min-[900px]:overflow-visible min-[900px]:p-0",
             isMenuOpen
-              ? "max-h-[280px] opacity-100 visible pb-1.5 [transition:max-height_.35s_ease,opacity_.25s_ease,padding_.35s_ease,visibility_0s_0s]"
+              ? "max-h-70 opacity-100 visible pb-1.5 [transition:max-height_.35s_ease,opacity_.25s_ease,padding_.35s_ease,visibility_0s_0s]"
               : "max-h-0 opacity-0 invisible [transition:max-height_.35s_ease,opacity_.25s_ease,padding_.35s_ease,visibility_0s_.35s]",
           )}
         >
@@ -65,7 +65,7 @@ export function Header() {
               key={link.to}
               to={link.to}
               className={cn(
-                "px-3 py-[10px] rounded-lg transition-[background-color,color] duration-200 hover:text-teal",
+                "px-3 py-2.5 rounded-lg transition-[background-color,color] duration-200 hover:text-teal",
                 isLinkActive(link.to, location.pathname)
                   ? "text-teal bg-[#EEF3F1] font-semibold"
                   : "text-mut font-medium",

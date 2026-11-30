@@ -14,7 +14,7 @@ export function ValueCard({ number, title, text, index = 0 }: IValueCardProps) {
       style={delay ? { animationDelay: delay + "ms" } : undefined}
     >
       <span className="font-display font-normal text-[34px] leading-none text-copper">{number}</span>
-      <h3 className="text-[22px] mt-[10px] mb-1.5">{title}</h3>
+      <h3 className="text-[22px] mt-2.5 mb-1.5">{title}</h3>
       <p className="text-mut">{text}</p>
     </div>
   );

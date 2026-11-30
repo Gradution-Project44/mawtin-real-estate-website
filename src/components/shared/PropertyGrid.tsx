@@ -16,7 +16,7 @@ export function PropertyGrid({ properties, loading, error, emptyTitle, emptyText
   }
 
   return (
-    <div className="grid gap-5 grid-cols-1 min-[640px]:grid-cols-2 min-[960px]:grid-cols-3">
+    <div className="grid gap-5 grid-cols-1 sm:max-[959px]:grid-cols-2 min-[960px]:grid-cols-3">
       {properties.map((property, index) => (
         <PropertyCard key={property.id} property={property} index={index} />
       ))}
