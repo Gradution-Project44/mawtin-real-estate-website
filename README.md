@@ -1,74 +1,105 @@
-# Mawtin Estates - الموقع العام للعملاء
+<div align="center">
 
-موقع React + TypeScript + Tailwind v4 لشركة Mawtin Estates العقارية. الواجهة English فقط (LTR) والأسعار بالجنيه (EGP).
-المشروع **جاهز لاستقبال البيانات** لكن **ما فيهوش أي كود Supabase**: الربط بقاعدة البيانات هتعمله إنت (شوف "أماكن الـ TODO").
+# Mawtin Estates
 
-## التشغيل
-```
-yarn            # تثبيت المكتبات
-yarn dev        # تشغيل للتطوير
-yarn build      # بناء للإنتاج (فولدر dist)
-yarn lint       # فحص الكود
-```
-مدير الحزم: **Yarn 1 فقط** (فيه `yarn.lock`، ما تستخدمش npm أو pnpm).
+**The public real estate website connected to Mawtin CRM**
 
-## المكتبات المعتمدة فقط
-`react`, `react-dom`, `react-router-dom`, `typescript`, `vite`, `@vitejs/plugin-react`, `tailwindcss` + `@tailwindcss/vite`، وإعداد ESLint القياسي. أي مكتبة تانية لازم تتناقش الأول.
-(ملحوظة: TypeScript متثبت على `~5.9` لأن `typescript-eslint` لسه مش بيدعم إصدار 7.)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-0B4F4A?style=for-the-badge)](https://mawtin-estates.vercel.app/)
 
-## خريطة الفولدرات (src/)
-| الفولدر / الملف | فيه إيه |
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)
+
+</div>
+
+---
+
+## Overview
+
+Mawtin Estates lets visitors browse available properties, request a viewing, and contact the company without creating an account. It shares one database with [Mawtin CRM](https://github.com/Gradution-Project44/crm-system-for-real-estate), so every request reaches the company team directly.
+
+## Features
+
+- **Property browsing** with filters by type, price range, and bedrooms
+- **Quick search** to jump to a property
+- **Viewing requests** submitted from the property details page
+- **Contact form** for general inquiries
+- **Responsive design** for phones, tablets, and desktops
+
+## Pages
+
+| Route | Page |
 |---|---|
-| `main.tsx`, `App.tsx` | نقطة البداية. الـ `App` بيشغّل `RouterProvider` بس |
-| `router/index.tsx` | كل الـ routes (`createBrowserRouter` + `createRoutesFromElements`) |
-| `index.css` | `@import "tailwindcss"` + ألوان وخطوط الـ `@theme` + الـ keyframes + ستايلات أساسية + الـ scrollbar + `prefers-reduced-motion` |
-| `api/` | **فاضي (`.gitkeep` بس)**. هنا هتكتب دوال Supabase |
-| `hooks/` | `usePublicProperties`, `useClickOutside`, `useReveal`, `useCountUp` |
-| `interfaces/index.ts` | **كل** الـ interfaces (أسماؤها بتبدأ بـ `I`) |
-| `lib/` | `utils.ts` (دالة `cn`)، `searchUtils.ts` (البحث بالعربي)، `formatters.ts` (السعر والتاريخ)، `company.ts` (بيانات الشركة وروابط الفوتر)، `propertyFilters.ts` (حفظ الفلاتر) |
-| `validation/index.ts` | دوال التحقق من الفورمز |
-| `components/ui/` | مكونات مستقلة: `Button`, `Input`, `Textarea`, `Field`, `Select`, `Counter`, `Badge`, `Icon` |
-| `components/layout/` | `Layout`, `Header`, `Footer` |
-| `components/shared/` | قطع قابلة لإعادة الاستخدام: `Logo`, `SearchBar`, `PropertyCard`, `PropertyGrid`, `PropertyImage`, `PropertyFilters`, `BookingForm`, `ContactForm`, `SuccessPanel`, `SectionHeader`, `CtaBanner`, `Hero`, `HeroSign`, `StatsBand`, `ValueCard`, `Reveal`, `EmptyState`, `PageHeading`, `Container` |
-| `components/pages/` | `Home`, `Properties`, `PropertyDetails`, `About`, `Contact`, `NotFound` |
+| `/` | Home |
+| `/properties` | Property listings and filters |
+| `/property/:id` | Property details and viewing request |
+| `/about` | About the company |
+| `/contact` | Contact form and company details |
 
-الـ routes: `/` ، `/properties` ، `/property/:id` ، `/about` ، `/contact` ، وأي رابط تاني = `NotFound`.
+## How It Works
 
-## أماكن الـ TODO (الربط بـ Supabase)
-1. **`src/hooks/usePublicProperties.ts`** : دالة `fetchProperties()` بترجّع قائمة فاضية. استبدلها باستدعاء دالتك من `src/api` بحيث ترجّع `IProperty[]` (جدول `Properties` + اسم النوع من `PropertyTypes` في الحقل `type: { name }`).
-   الـ hook بيفلتر لوحده ويعرض `status === "available"` بس (`reserved` و`sold` مبيظهروش أبداً).
-2. **`src/components/pages/PropertyDetails.tsx`** : دالة `handleBooking(values)`. المطلوب: تعمل عميل جديد بـ `status = "lead"`، وتعمل معاينة (`Viewings`) بـ `status = "requested"` و`property_id` للعقار.
-3. **`src/components/pages/Contact.tsx`** : دالة `handleMessage(values)`. المطلوب: تعمل عميل بـ `status = "lead"`، وتعمل تفاعل (`Interactions`) بنوع `message`.
-
-مهم: لحد ما تربطهم، الدالتين دول بيطبعوا القيم في الـ console بس، والفورم بيعرض رسالة النجاح. بعد الربط لازم الدالة تعمل **`throw`** لو حصل خطأ، عشان الفورم يعرض رسالة الفشل ويحتفظ بالبيانات.
-ملحوظة: `usePublicProperties` بيتنادى في الـ Header وفي الصفحة نفسها، فهيحصل طلبين لكل صفحة (ممكن نحسّنه بعدين لو حبيت).
-
-## الـ hosting (مهم للروابط النظيفة)
-الموقع بيستخدم روابط نظيفة (`/properties`)، فلازم السيرفر يرجّع `index.html` لأي مسار، وإلا الـ refresh على صفحة داخلية هيدّي 404.
-
-**Vercel** : ملف `vercel.json` في جذر المشروع:
-```json
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
-```
-**Netlify** : ملف `public/_redirects`:
-```
-/*  /index.html  200
+```mermaid
+flowchart LR
+    V[Visitor] --> W[Website]
+    W -->|Read properties| DB[(Supabase)]
+    W -->|Viewing request / message| DB
+    DB --> C[Mawtin CRM]
+    C -->|Approve or reject viewings| DB
 ```
 
-## الفروقات عن الـ prototype (`index.html`)
-المقارنة بالـ pixel على 390 و768 و1280 لكل الصفحات والحالات التفاعلية طلعت **متطابقة** (الفرق أقل من 0.01%). الفروقات اللي موجودة:
-1. **صفحة 404:** الـ prototype كان بيحوّل أي رابط غلط للـ Home. هنا فيه صفحة `NotFound` بنفس الستايل (مطلوبة في البرومبت).
-2. **حالات التحميل والخطأ:** مش موجودة في الـ prototype. استخدمت نفس صندوق الـ empty state بنص بسيط.
-3. **وصف العقار الفاضي:** لو `description` فاضي بنخفي عنوان "About this property" كله.
-4. **نوع عقار غير معروف:** لو النوع مش (Apartment / Villa / Shop / Land) بيظهر لون teal كخلفية للصورة الاحتياطية.
-5. **علامة ✓ في الـ Select:** SVG جوه العنصر بدل CSS `::after` (نفس الشكل بالظبط).
-6. **الـ prototype كان فيه `<select>` مخفي** بيعمل horizontal overflow على 1280 في صفحة Properties. النسخة دي مفيهاش، فمفيش overflow.
-7. **سنة الـ copyright:** بتتحسب أوتوماتيك.
-8. **الـ alias `@` في `vite.config.ts`:** مبني على `new URL(...)` (من غير `@types/node`) مع سطر صغير يصلّح مسار Windows. لو ظهر خطأ في الـ imports على Windows قولّي.
-9. **الخطوط والصور:** Google Fonts وصور Unsplash بتتحمّل من الإنترنت زي الـ prototype بالظبط.
+## Tech Stack
 
-## التحقق اللي اتعمل
-- `yarn build` و`yarn lint` من غير errors.
-- Playwright: لقطات لكل الصفحات على 390/768/1280 للأصل والـ React بنفس البيانات (اتشالت بعد الاختبار) ومقارنتها، مع الحالات: القائمة على الموبايل، نتايج البحث (وحالة "No properties found")، الـ Select المفتوح، الفلاتر المطبقة وحالة الفلاتر الفاضية، أخطاء الـ validation، لوحات النجاح، وعقار غير متاح.
-- الحركة (animations / hover / focus / scrollbar) متقارنة بقيم الـ CSS المحسوبة، و`prefers-reduced-motion` متحقق منه.
-- **ما اتجربش:** Windows وSafari وFirefox، ولا الخطوط الحقيقية (Plus Jakarta Sans / DM Serif Display) لأن بيئة الاختبار مفيهاش إنترنت. المقارنة اتعملت بخطوط الـ fallback في الاتنين.
+| Area | Technology |
+|---|---|
+| UI | React 19, TypeScript, Tailwind CSS 4 |
+| Routing | React Router 7 |
+| Data | Supabase (PostgreSQL, database functions) |
+| Tooling | Vite, ESLint, Yarn |
+| Hosting | Vercel |
+
+## Project Structure
+
+```
+src/
+├── api/          # Supabase calls
+├── components/
+│   ├── layout/   # Header, footer, page layout
+│   ├── pages/    # Route pages
+│   ├── shared/   # Reusable sections and cards
+│   └── ui/       # Buttons, inputs, and form controls
+├── hooks/        # Custom React hooks
+├── interfaces/   # TypeScript types
+├── lib/          # Helpers and Supabase client
+├── router/       # App routes
+└── validation/   # Form validation
+```
+
+## Getting Started
+
+```bash
+git clone https://github.com/Gradution-Project44/mawtin-real-estate-website.git
+cd mawtin-real-estate-website
+yarn install
+yarn dev
+```
+
+Create a `.env` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your-supabase-project-url
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+## How It Was Built
+
+This website was **generated with AI (Claude)** under the direction of [Bassem Essam](https://www.linkedin.com/in/bassem-elgayar-8ba2b41aa), who defined the pages, features, and visual identity and reviewed the design. A teammate completed the React build and database connection.
+
+---
+
+<div align="center">
+
+Graduation project, Business Information Systems. All data is for demonstration only.
+
+</div>
